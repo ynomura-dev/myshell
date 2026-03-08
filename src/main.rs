@@ -1,5 +1,6 @@
 use std::io::{self, Write};
 use std::process::Command;
+use std::env;
 
 fn main() {
     loop {
@@ -20,12 +21,17 @@ fn main() {
         let args: Vec<&str> = parts.collect();
 
         if let Some(cmd) = command {
-            Command::new(cmd)
-                .args(args)
-                .spawn()
-                .unwrap()
-                .wait()
-                .unwrap();
+            if cmd == "cd" {
+                let path = args.get(0).unwrap_or(&"/");
+                env::set_current_dir(path).unwrap();
+            } else {
+                Command::new(cmd)
+                    .args(args)
+                    .spawn()
+                    .unwrap()
+                    .wait()
+                    .unwrap();
+            }
         }
     }
 }
