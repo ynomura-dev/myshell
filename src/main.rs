@@ -29,12 +29,10 @@ fn main() {
                     env::set_current_dir(path).unwrap();
                 }
             } else {
-                Command::new(cmd)
-                    .args(args)
-                    .spawn()
-                    .unwrap()
-                    .wait()
-                    .unwrap();
+                match Command::new(cmd).args(&args).spawn() {
+                    Ok(mut child) => { child.wait().unwrap(); }
+                    Err(_) => println!("command not found: {}", cmd),
+                }
             }
         }
     }
