@@ -1,3 +1,31 @@
+use std::io::{self, Write};
+use std::process::Command;
+
 fn main() {
-    println!("Hello, world!");
+    loop {
+        print!("> ");
+        io::stdout().flush().unwrap();
+
+        let mut input = String::new();
+        io::stdin().read_line(&mut input).unwrap();
+
+        let input = input.trim();
+
+        if input == "exit" {
+            break;
+        }
+
+        let mut parts = input.split_whitespace();
+        let command = parts.next();
+        let args: Vec<&str> = parts.collect();
+
+        if let Some(cmd) = command {
+            Command::new(cmd)
+                .args(args)
+                .spawn()
+                .unwrap()
+                .wait()
+                .unwrap();
+        }
+    }
 }
