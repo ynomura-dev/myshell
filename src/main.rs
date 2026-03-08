@@ -22,8 +22,12 @@ fn main() {
 
         if let Some(cmd) = command {
             if cmd == "cd" {
-                let path = args.get(0).unwrap_or(&"/");
-                env::set_current_dir(path).unwrap();
+                if args.is_empty() {
+                    println!("{}", env::current_dir().unwrap().display());
+                } else {
+                    let path = args.get(0).unwrap_or(&"/");
+                    env::set_current_dir(path).unwrap();
+                }
             } else {
                 Command::new(cmd)
                     .args(args)
